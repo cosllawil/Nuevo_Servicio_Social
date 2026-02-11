@@ -1,0 +1,1552 @@
+/*=====================
+VALIDACION DE USUARIOS 
+=====================*/
+/*
+  .loader_bg
+  - Overlay (fondo) que cubre toda la pantalla
+  - Se usa normalmente para bloquear interacción mientras carga / valida
+  - z-index alto para estar por encima de todo
+*/
+.loader_bg {
+    position: fixed;
+    z-index: 999999;
+    background: #fff;
+    width: 100%;
+    height: 100%;
+}
+
+/*=====================
+Contenedor animado 
+=====================*/
+/*
+  .loader
+  - Contenedor del spinner (círculo)
+  - Centrado usando calc() en viewport
+  - Su contenido visual real lo crean :before y :after
+*/
+.loader {
+    border: 0 solid transparent;
+    border-radius: 50%;
+    width: 150px;
+    height: 150px;
+    position: absolute;
+    top: calc(50vh - 75px);
+    left: calc(50vw - 75px);
+}
+
+/*=====================
+ Anillos animados
+=====================*/
+/*
+  .loader:before, .loader:after
+  - Dos anillos concéntricos animados
+  - Inician invisibles (opacity: 0)
+  - Usan la animación @keyframes loader
+  - El color #00B0FF es el principal del sistema
+*/
+.loader:before,
+.loader:after {
+    content: '';
+    border: 1em solid #00B0FF;
+    border-radius: 50%;
+    width: inherit;
+    height: inherit;
+    position: absolute;
+    top: 0;
+    left: 0;
+    animation: loader 2s linear infinite;
+    opacity: 0;
+}
+
+/*
+  Retraso para que el segundo anillo no se anime al mismo tiempo
+  (efecto de ondas alternadas)
+*/
+.loader:before {
+    animation-delay: .5s;
+}
+
+/*=====================
+ Animación del loader
+=====================*/
+/*
+  @keyframes loader
+  - 0%: escala 0 e invisible
+  - 50%: alcanza opacidad máxima
+  - 100%: escala completa y vuelve a invisible
+*/
+@keyframes loader {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+/*=====================
+ ESTILOS DE BOTONES
+=====================*/
+/*
+  .btn
+  - Estilos base personalizados para botones
+  - appearance desactivado para consistencia entre navegadores
+  - transition suave en background-color
+*/
+.btn {
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: sans-serif;
+    cursor: pointer;
+    padding: 12px;
+    min-width: 100px;
+    border: 0px;
+    transition: background-color 100ms linear;
+}
+
+/* Quita el outline al enfocar */
+.btn:focus,
+.btn.focus {
+    outline: 0;
+}
+
+/* Variantes de bordes redondeados */
+.btn-round-1 {
+    border-radius: 8px;
+}
+
+.btn-round-2 {
+    border-radius: 20px;
+}
+
+/* Botón oscuro */
+.btn-dark {
+    background: #000;
+    color: #fff;
+}
+
+.btn-dark:hover {
+    background: #212121;
+}
+
+/* Botón claro */
+.btn-light {
+    background: #ededed;
+    color: #000;
+}
+
+.btn-light:hover {
+    background: #dbdbdb;
+}
+
+/*
+  Botón principal personalizado (primary2)
+  - Usa el azul institucional #00B0FF
+  - Se aplica cuando el elemento tiene clases: btn y btn-primary2
+*/
+.btn.btn-primary2 {
+    background-color: #00B0FF;
+    border-color: #00B0FF;
+    color: #fff;
+}
+
+/* Mantiene el mismo estilo en hover/focus/active */
+.btn.btn-primary2:hover,
+.btn.btn-primary2:focus,
+.btn.btn-primary2:active {
+    background-color: #00B0FF;
+    border-color: #00B0FF;
+    color: #fff;
+}
+
+/* Botón success */
+.btn-success {
+    background: #2ecc71;
+}
+
+.btn-success:hover {
+    background: #27ae60;
+}
+
+/* Botón warning */
+.btn-warning {
+    background: #f1c40f;
+}
+
+.btn-warning:hover {
+    background: #f39c12;
+}
+
+/* Botón danger */
+.btn-danger {
+    background: #e74c3c;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+}
+
+/*=====================
+ SELECT2 ESTILO CENTRADO
+=====================*/
+/*
+  .select2
+  - Ajusta el estilo del control Select2
+  - text-align-last centra el texto del elemento seleccionado
+*/
+.select2 {
+    font-weight: bold;
+    text-align-last: center;
+}
+
+/*=====================
+ PARA REMPLAZAR EL <BR>
+=====================*/
+/*
+  .espacio
+  - Bloque separador de altura fija
+  - Útil para crear espacio vertical sin usar <br>
+*/
+.espacio {
+    height: 20px;
+}
+
+/* =========================
+   CONTACT BAR (AZUL)
+   ========================= */
+/*
+  .contact
+  - Barra superior/section de contacto con azul institucional
+  - !important para asegurar prioridad sobre estilos del theme
+*/
+.contact {
+    background: #00B0FF !important;
+}
+
+/*
+  .contact .contact-icon
+  - Caja del ícono (cuadrado redondeado)
+  - Tamaño fijo 54x54
+  - Borde blanco translúcido
+*/
+.contact .contact-icon {
+    width: 54px;
+    height: 54px;
+    border: 2px solid rgba(255, 255, 255, .65);
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 54px;
+}
+
+/*
+  Ícono interno (font-awesome / bootstrap icons)
+  - Tamaño 22px, color blanco
+*/
+.contact .contact-icon i {
+    font-size: 22px;
+    color: #fff;
+}
+
+/*
+  Títulos dentro del bloque .contact
+  - Blanco, peso fuerte, sin margen
+*/
+.contact h3,
+.contact .h5 {
+    color: #fff;
+    font-weight: 800;
+    margin: 0;
+}
+
+/*
+  Texto descriptivo del bloque .contact
+  - Blanco con transparencia ligera
+*/
+.contact p {
+    color: rgba(255, 255, 255, .9);
+    margin: 0;
+}
+
+/* =========================
+   VARIABLES DE TEMA (ROOT)
+   ========================= */
+/*
+  :root
+  - Variables CSS para reutilizar colores y opacidades
+  - hlc-blue: azul institucional (#00B0FF)
+  - ft-* : paleta del footer
+*/
+:root {
+    --hlc-blue: #00B0FF;
+    --ft-bg1: #0f131a;
+    --ft-bg2: #1c222c;
+    --ft-line: rgba(255, 255, 255, .08);
+    --ft-text: rgba(255, 255, 255, .72);
+    --ft-text-2: rgba(255, 255, 255, .55);
+}
+
+/* ===== FOOTER FULL WIDTH ULTRA ===== */
+/*
+  .footer-ultra
+  - Footer de ancho completo con fondo premium (radiales + degradado)
+  - overflow hidden para recortar brillos/efectos
+*/
+.footer-ultra {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: radial-gradient(1200px 500px at 20% -10%, rgba(0, 176, 255, .18), transparent 55%),
+        radial-gradient(900px 420px at 85% 10%, rgba(0, 176, 255, .12), transparent 60%),
+        linear-gradient(180deg, var(--ft-bg2), var(--ft-bg1)) !important;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+/*
+  Línea superior azul elegante
+  - Pseudo-elemento ::before como barra superior
+*/
+.footer-ultra::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--hlc-blue), transparent);
+    opacity: .95;
+}
+
+/*
+  Brillo suave decorativo
+  - Pseudo-elemento ::after con radial y blur
+*/
+.footer-ultra::after {
+    content: "";
+    position: absolute;
+    inset: -40px -40px auto auto;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(0, 176, 255, .18), transparent 60%);
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+/*
+  .footer-wrap
+  - Padding superior para separar contenido del borde
+*/
+.footer-ultra .footer-wrap {
+    padding: 64px 0 0;
+}
+
+/*
+  .footer-title
+  - Título principal de cada columna
+  - Tipografía y peso premium
+*/
+.footer-ultra .footer-title {
+    font-family: Montserrat, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-weight: 800;
+    letter-spacing: .2px;
+    margin: 0 0 16px;
+    position: relative;
+    display: inline-block;
+}
+
+/*
+  Subrayado premium (doble trazo)
+  - ::before trazo principal
+  - ::after trazo corto secundario
+*/
+.footer-ultra .footer-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 54px;
+    height: 3px;
+    background: var(--hlc-blue);
+    border-radius: 8px;
+}
+
+.footer-ultra .footer-title::after {
+    content: "";
+    position: absolute;
+    left: 62px;
+    bottom: -10px;
+    width: 16px;
+    height: 3px;
+    background: var(--hlc-blue);
+    opacity: .9;
+    border-radius: 8px;
+}
+
+/*
+  .footer-text
+  - Texto descriptivo bajo título
+*/
+.footer-ultra .footer-text {
+    color: var(--ft-text);
+    font-size: 14px;
+    line-height: 1.65;
+    margin: 18px 0 0;
+}
+
+/* Social buttons */
+/*
+  .socials
+  - Contenedor flex de botones sociales
+*/
+.footer-ultra .socials {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+/*
+  .social-btn
+  - Botón social cuadrado redondeado
+  - Fondo translúcido + borde fino
+*/
+.footer-ultra .social-btn {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .08);
+    color: #fff;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    text-decoration: none !important;
+}
+
+/*
+  Ícono dentro del botón social
+  - Azul institucional
+*/
+.footer-ultra .social-btn i {
+    color: var(--hlc-blue);
+    font-size: 16px;
+}
+
+/*
+  Hover: levanta y agrega glow leve
+*/
+.footer-ultra .social-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(0, 176, 255, .10);
+    border-color: rgba(0, 176, 255, .30);
+}
+
+/* Links */
+/*
+  .footer-links
+  - Lista sin bullets para links del footer
+*/
+.footer-ultra .footer-links {
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-ultra .footer-links li {
+    margin: 10px 0;
+}
+
+/*
+  Estilo de links:
+  - flex para alinear ícono + texto
+  - transición suave
+*/
+.footer-ultra .footer-links a {
+    color: var(--ft-text);
+    text-decoration: none !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color .18s ease, transform .18s ease;
+}
+
+/* Íconos de links */
+.footer-ultra .footer-links a i {
+    color: var(--hlc-blue);
+    font-size: 14px;
+}
+
+/* Hover de links */
+.footer-ultra .footer-links a:hover {
+    color: #fff;
+    transform: translateX(2px);
+}
+
+/* Contact items */
+/*
+  .contact-item
+  - Tarjeta de contacto (dirección, teléfono, email)
+  - Fondo translúcido y borde fino
+*/
+.footer-ultra .contact-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .06);
+    margin-top: 12px;
+}
+
+/* Ícono de cada contact-item */
+.footer-ultra .contact-item i {
+    color: var(--hlc-blue);
+    font-size: 18px;
+    margin-top: 2px;
+}
+
+/* Texto secundario (etiqueta) */
+.footer-ultra .contact-item .label {
+    color: var(--ft-text-2);
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Texto principal (valor) */
+.footer-ultra .contact-item .value {
+    color: rgba(255, 255, 255, .85);
+    font-size: 14px;
+    margin: 2px 0 0;
+}
+
+/* Divider line */
+/*
+  .footer-divider
+  - Separador opcional (en tu código solo define margen)
+*/
+.footer-ultra .footer-divider {
+    margin: 10px 0 0;
+}
+
+/* Copyright bar full width */
+/*
+  .copyrights
+  - Barra inferior con degradado y línea superior
+*/
+.footer-ultra .copyrights {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .35));
+    border-top: 1px solid rgba(255, 255, 255, .06);
+    padding: 18px 0;
+    margin-top: 22px;
+}
+
+/* Texto de copyright */
+.footer-ultra .copyrights p {
+    margin: 0;
+    color: var(--ft-text-2);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* =========================
+   HOVER PRO PARA .contact-item
+========================= */
+/*
+  Re-declaración de .contact-item para agregar:
+  - transiciones
+  - pseudo-elementos de glow
+*/
+.footer-ultra .contact-item {
+    position: relative;
+    transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+    cursor: default;
+}
+
+/*
+  Línea glow a la izquierda
+  - Aparece en hover
+*/
+.footer-ultra .contact-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, transparent, var(--hlc-blue), transparent);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity .18s ease, transform .18s ease;
+}
+
+/*
+  Glow suave de fondo
+  - Capa radial interna, aparece en hover
+*/
+.footer-ultra .contact-item::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 14px;
+    background: radial-gradient(600px 180px at 20% 50%, rgba(0, 176, 255, .18), transparent 55%);
+    opacity: 0;
+    transition: opacity .18s ease;
+    pointer-events: none;
+}
+
+/* Hover del contact-item: levanta + sombra */
+.footer-ultra .contact-item:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, .06);
+    border-color: rgba(0, 176, 255, .35);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .28);
+}
+
+/* Activa línea glow */
+.footer-ultra .contact-item:hover::before {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Activa glow radial */
+.footer-ultra .contact-item:hover::after {
+    opacity: 1;
+}
+
+/* Transición del ícono */
+.footer-ultra .contact-item i {
+    transition: transform .18s ease, filter .18s ease;
+}
+
+/* Hover del ícono */
+.footer-ultra .contact-item:hover i {
+    transform: translateY(-1px) scale(1.06);
+    filter: drop-shadow(0 6px 10px rgba(0, 176, 255, .25));
+}
+
+/* Transición del value */
+.footer-ultra .contact-item .value {
+    transition: color .18s ease;
+}
+
+/* Hover del value */
+.footer-ultra .contact-item:hover .value {
+    color: rgba(255, 255, 255, .95);
+}
+
+/* Responsive spacing */
+/*
+  Ajuste de padding superior del footer en pantallas medianas
+*/
+@media (max-width: 991.98px) {
+    .footer-ultra .footer-wrap {
+        padding: 46px 0 0;
+    }
+}
+
+/* =========================
+   VARIABLES (TEMA / DRAWER)
+   ========================= */
+/*
+  :root
+  - Variables CSS globales reutilizables
+  - --hlc-blue: color institucional
+  - --drawer-*: paleta del menú lateral (drawer)
+*/
+:root {
+    --hlc-blue: #00B0FF;
+    --drawer-bg: rgba(12, 16, 22, .92);
+    --drawer-card: rgba(255, 255, 255, .06);
+    --drawer-line: rgba(255, 255, 255, .10);
+    --drawer-text: rgba(255, 255, 255, .88);
+    --drawer-muted: rgba(255, 255, 255, .60);
+}
+
+/* =====================================================
+   MÓVIL: desactivar navbar collapse (usar drawer)
+   ===================================================== */
+/*
+  @media (max-width: 991.98px)
+  - En pantallas pequeñas ocultamos el collapse del navbar principal
+  - Esto permite usar el drawer como navegación móvil
+*/
+@media (max-width: 991.98px) {
+    #navbarSupportedContent.collapse {
+        display: none !important;
+    }
+}
+
+/* =====================================================
+   BOTÓN HAMBURGUESA PRO (solo móvil)
+   ===================================================== */
+/*
+  .btn-hamburger-pro
+  - Botón flotante/visible en mobile
+  - Estilo premium: borde suave, sombra, animación en hover
+*/
+.btn-hamburger-pro {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, .08);
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(18, 38, 63, .14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+/* Quita outline default al enfocar */
+.btn-hamburger-pro:focus {
+    outline: none;
+}
+
+/* Hover: elevación + glow azul */
+.btn-hamburger-pro:hover {
+    transform: translateY(-1px);
+    border-color: rgba(0, 176, 255, .28);
+    box-shadow: 0 14px 36px rgba(0, 176, 255, .18), 0 10px 30px rgba(18, 38, 63, .12);
+}
+
+/* Contenedor de las barras (3 líneas) */
+.btn-hamburger-pro .bars {
+    width: 20px;
+    height: 14px;
+    position: relative;
+}
+
+/*
+  Barras internas
+  - span absoluto para colocar 3 líneas
+  - transition para animar a X cuando abre el drawer
+*/
+.btn-hamburger-pro .bars span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: #4b5563;
+    transition: transform .2s ease, top .2s ease, opacity .2s ease, background .2s ease;
+}
+
+/* Posición de cada barra */
+.btn-hamburger-pro .bars span:nth-child(1) {
+    top: 0;
+}
+
+.btn-hamburger-pro .bars span:nth-child(2) {
+    top: 6px;
+}
+
+.btn-hamburger-pro .bars span:nth-child(3) {
+    top: 12px;
+}
+
+/* =====================================================
+   ESTADO ABIERTO (body.drawer-open)
+   - Cambia color a azul institucional
+   - Convierte hamburguesa en X
+   ===================================================== */
+body.drawer-open .btn-hamburger-pro .bars span {
+    background: var(--hlc-blue);
+}
+
+body.drawer-open .btn-hamburger-pro .bars span:nth-child(1) {
+    top: 6px;
+    transform: rotate(45deg);
+}
+
+body.drawer-open .btn-hamburger-pro .bars span:nth-child(2) {
+    opacity: 0;
+}
+
+body.drawer-open .btn-hamburger-pro .bars span:nth-child(3) {
+    top: 6px;
+    transform: rotate(-45deg);
+}
+
+/* =====================================================
+   OVERLAY (fondo oscuro al abrir drawer)
+   ===================================================== */
+/*
+  .drawer-overlay
+  - Capa fija para oscurecer la página
+  - opacity/visibility para transición suave
+*/
+.drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .22s ease, visibility .22s ease;
+    z-index: 1040;
+}
+
+/* Overlay visible cuando el drawer está abierto */
+body.drawer-open .drawer-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =====================================================
+   DRAWER LATERAL (panel derecho)
+   ===================================================== */
+/*
+  .drawer
+  - Panel fijo a la derecha
+  - Se oculta con translateX(105%) y entra con translateX(0)
+  - Fondo semi-transparente + blur (glassmorphism)
+*/
+.drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 88vw;
+    max-width: 360px;
+    height: 100vh;
+    background: var(--drawer-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-left: 1px solid rgba(255, 255, 255, .10);
+    transform: translateX(105%);
+    transition: transform .24s ease;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Drawer visible cuando body tiene la clase drawer-open */
+body.drawer-open .drawer {
+    transform: translateX(0);
+}
+
+/* =====================================================
+   CABECERA DEL DRAWER
+   ===================================================== */
+/*
+  .drawer__head
+  - Contiene la marca/mini logo y el botón de cerrar
+  - Layout flex con separación
+*/
+.drawer__head {
+    padding: 16px 16px 12px;
+    border-bottom: 1px solid var(--drawer-line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+}
+
+/* Bloque de marca (logo + textos) */
+.drawer__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+/* Imagen del logo */
+.drawer__brand img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .10);
+    padding: 6px;
+}
+
+/* Título principal de la marca */
+.drawer__brand .t1 {
+    font-weight: 800;
+    color: #fff;
+    font-family: Montserrat, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.15;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Subtítulo de la marca */
+.drawer__brand .t2 {
+    color: var(--drawer-muted);
+    font-size: 12px;
+    margin: 2px 0 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Botón cerrar */
+.drawer__close {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, .10);
+    background: rgba(255, 255, 255, .06);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+
+/* Hover botón cerrar */
+.drawer__close:hover {
+    transform: translateY(-1px);
+    background: rgba(0, 176, 255, .10);
+    border-color: rgba(0, 176, 255, .28);
+}
+
+/* =====================================================
+   CUERPO DEL DRAWER (scrollable)
+   ===================================================== */
+.drawer__body {
+    padding: 14px 12px 18px;
+    overflow: auto;
+    flex: 1;
+}
+
+/* Tarjeta de bienvenida */
+.drawer__welcome {
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: 16px;
+    padding: 12px 12px;
+    margin-bottom: 12px;
+}
+
+.drawer__welcome .w1 {
+    color: var(--drawer-muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+.drawer__welcome .w2 {
+    color: var(--drawer-text);
+    font-weight: 700;
+    margin: 4px 0 0;
+    font-size: 13px;
+}
+
+/* =====================================================
+   NAVEGACIÓN PRINCIPAL
+   ===================================================== */
+/*
+  .drawer__nav
+  - Lista vertical de items
+*/
+.drawer__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/*
+  .drawer__item
+  - Item clickeable con fondo translúcido
+  - Hover: levanta + azul + texto blanco
+*/
+.drawer__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 12px;
+    border-radius: 14px;
+    text-decoration: none !important;
+    color: var(--drawer-text);
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .08);
+    transition: transform .16s ease, background .16s ease, border-color .16s ease;
+}
+
+/* Ícono del item */
+.drawer__item i {
+    width: 20px;
+    color: var(--hlc-blue);
+    font-size: 16px;
+}
+
+/* Hover del item */
+.drawer__item:hover {
+    transform: translateY(-1px);
+    background: rgba(0, 176, 255, .10);
+    border-color: rgba(0, 176, 255, .26);
+    color: #fff;
+}
+
+/* Título de sección dentro del drawer */
+.drawer__section-title {
+    margin: 14px 6px 8px;
+    font-size: 12px;
+    color: var(--drawer-muted);
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+/* =====================================================
+   SUBMENÚ (toggle + animación)
+   ===================================================== */
+/*
+  .drawer__toggle
+  - Elemento que actúa como botón para abrir/cerrar submenu
+*/
+.drawer__toggle {
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Chevron del toggle (rotación al abrir) */
+.drawer__toggle .chev {
+    margin-left: auto;
+    color: rgba(255, 255, 255, .65);
+    transition: transform .18s ease;
+}
+
+/*
+  .drawer__submenu
+  - Oculto por defecto (display: none)
+  - Se muestra cuando el toggle tiene .is-open
+*/
+.drawer__submenu {
+    display: none;
+    margin-top: 8px;
+    padding-left: 10px;
+    border-left: 2px solid rgba(0, 176, 255, .25);
+}
+
+/* Links internos del submenu */
+.drawer__submenu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 0;
+    border-radius: 12px;
+    text-decoration: none !important;
+    color: var(--drawer-text);
+    background: rgba(255, 255, 255, .03);
+    border: 1px solid rgba(255, 255, 255, .07);
+    transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+
+/* Ícono submenu */
+.drawer__submenu a i {
+    color: var(--hlc-blue);
+}
+
+/* Hover submenu */
+.drawer__submenu a:hover {
+    background: rgba(0, 176, 255, .10);
+    border-color: rgba(0, 176, 255, .22);
+    transform: translateY(-1px);
+    color: #fff;
+}
+
+/* Estado abierto del toggle: gira chevron */
+.drawer__toggle.is-open .chev {
+    transform: rotate(180deg);
+}
+
+/* Muestra submenu cuando el toggle está abierto y el submenu es el hermano inmediato */
+.drawer__toggle.is-open+.drawer__submenu {
+    display: block;
+}
+
+/* =====================================================
+   DESKTOP: ocultar drawer y botón hamburguesa
+   ===================================================== */
+/*
+  @media (min-width: 992px)
+  - En escritorio se usa el navbar normal
+  - Ocultamos botón hamburguesa, drawer y overlay
+*/
+@media (min-width: 992px) {
+    .btn-hamburger-pro {
+        display: none !important;
+    }
+
+    .drawer,
+    .drawer-overlay {
+        display: none !important;
+    }
+}
+
+/* ===== Avatar + Rol + Badge (Premium) ===== */
+/*
+  .drawer__profile
+  - Contenedor del bloque de perfil dentro del drawer
+  - Layout horizontal (flex) con separación (gap)
+  - Fondo translúcido + borde para efecto glass
+  - border-radius amplio para look premium
+*/
+.drawer__profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .10);
+    margin-bottom: 12px;
+}
+
+/*
+  .drawer__avatar
+  - Caja del avatar (48x48) con borde redondeado
+  - Fondo con radial + linear gradient (brillo + tono institucional)
+  - Borde y sombra azul para resaltar el avatar
+  - flex: 0 0 48px para que no se deforme en layouts flex
+*/
+.drawer__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(18px 18px at 30% 25%, rgba(255, 255, 255, .20), transparent 60%),
+        linear-gradient(180deg, rgba(0, 176, 255, .45), rgba(0, 176, 255, .12));
+    border: 1px solid rgba(0, 176, 255, .30);
+    box-shadow: 0 18px 38px rgba(0, 176, 255, .12);
+    flex: 0 0 48px;
+}
+
+/*
+  Texto dentro del avatar (iniciales)
+  - Tipografía Montserrat, peso fuerte
+  - Mayúsculas, color blanco, tamaño legible
+*/
+.drawer__avatar span {
+    font-family: Montserrat, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-weight: 800;
+    letter-spacing: .5px;
+    color: #fff;
+    font-size: 16px;
+    text-transform: uppercase;
+}
+
+/*
+  .drawer__profile-main
+  - Columna derecha del perfil (nombre + meta)
+  - min-width: 0 para permitir ellipsis correctamente
+  - flex: 1 para ocupar el espacio restante
+*/
+.drawer__profile-main {
+    min-width: 0;
+    flex: 1;
+
+}
+
+/*
+  .drawer__name
+  - Nombre del usuario
+  - Blanco con alta opacidad
+  - Ellipsis para evitar que rompa el layout en nombres largos
+*/
+.drawer__name {
+    margin: 0;
+    color: rgba(255, 255, 255, .92);
+    font-weight: 800;
+    font-size: 13.5px;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/*
+  .drawer__meta
+  - Fila para rol + badge
+  - flex con gap y wrap para adaptarse a pantallas pequeñas
+*/
+.drawer__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+}
+
+/*
+  .drawer__role
+  - Texto del rol (ej: ADMIN, SOPORTE, USUARIO)
+  - Opacidad media para jerarquía visual
+*/
+.drawer__role {
+    margin: 0;
+    color: rgba(255, 255, 255, .65);
+    font-size: 12px;
+    line-height: 1;
+}
+
+/*
+  .drawer__badge
+  - Badge premium (píldora) para estado/rol/plan
+  - Fondo azul suave + borde azul, texto en mayúsculas
+  - inline-flex para alinear ícono y texto
+*/
+.drawer__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(0, 176, 255, .14);
+    border: 1px solid rgba(0, 176, 255, .28);
+    color: rgba(255, 255, 255, .88);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+}
+
+/*
+  Ícono dentro del badge
+  - Usa el azul institucional vía variable --hlc-blue
+*/
+.drawer__badge i {
+    color: var(--hlc-blue);
+    font-size: 12px;
+}
+
+/* =====================================================
+   NAVBAR PRINCIPAL (AJUSTE DE ALTURA / ALINEACIÓN)
+   ===================================================== */
+/*
+  .navbar-principal
+  - Define una altura fija para la barra
+  - padding horizontal forzado con !important
+*/
+.navbar-principal {
+    height: 60px;
+    min-height: 45px;
+    padding: 0 15px !important;
+}
+
+/*
+  Links del navbar
+  - Elimina padding vertical para centrar
+  - line-height: 45px para alinear verticalmente el texto
+*/
+.navbar-principal .navbar-nav .nav-link {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    line-height: 45px;
+}
+
+/* =====================================================
+  DASHBOARD PARA LOS CARDS
+   ===================================================== */
+
+.dash-wrap {
+    background: #f4f6fb;
+    padding: 22px 0 10px;
+}
+
+.dash-hero {
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(0, 176, 255, .18), rgba(0, 176, 255, .06));
+    border: 1px solid rgba(0, 176, 255, .18);
+    padding: 18px 18px;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.dash-hero:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 45px rgba(0, 176, 255, 0.18);
+}
+
+.dash-hero:active {
+    transform: translateY(-2px);
+}
+
+.dash-title {
+    font-family: Montserrat, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    font-weight: 600;
+    margin: 0;
+}
+
+.dash-sub {
+    margin: 6px 0 0;
+    color: #5b6b7a;
+}
+
+.card-soft {
+    border: 0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 26px rgba(18, 38, 63, .06);
+    transition: transform .18s ease, box-shadow .18s ease;
+    overflow: hidden;
+
+}
+
+.card-soft:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 38px rgba(18, 38, 63, .10);
+}
+
+.card-soft:active {
+    transform: translateY(-1px);
+}
+
+.kpi {
+    padding: 16px;
+}
+
+.kpi .kpi-label {
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+.kpi .kpi-value {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 2px 0 0;
+}
+
+.kpi .kpi-ic {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 176, 255, .14);
+    color: #00B0FF;
+}
+
+.kpi .kpi-ic i {
+    font-size: 18px;
+}
+
+.dash-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 0;
+}
+
+.dash-card-title {
+    font-weight: 600;
+    margin: 0;
+    font-size: 14px;
+    color: #243447;
+}
+
+.dash-card-sub {
+    font-size: 12px;
+    color: #6b7b8b;
+    margin: 4px 0 0;
+}
+
+.dash-card-body {
+    padding: 12px 16px 16px;
+}
+
+.mini-list .item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(0, 0, 0, .08);
+}
+
+.mini-list .item:last-child {
+    border-bottom: 0;
+}
+
+.badge-soft {
+    background: rgba(0, 176, 255, .12);
+    color: #047bb1;
+    font-weight: 600;
+}
+
+.tbl-soft th {
+    border-top: 0;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .35px;
+}
+
+.tbl-soft td {
+    vertical-align: middle;
+}
+
+.btn-soft {
+    border-radius: 12px;
+}
+
+.canvas-wrap {
+    height: 260px;
+}
+
+@media (max-width: 991.98px) {
+    .canvas-wrap {
+        height: 240px;
+    }
+}
+
+/* =====================================================
+   LÍNEA INSTITUCIONAL PRO
+===================================================== */
+section.hero {
+    position: relative;
+    height: 22px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    overflow: hidden;
+
+    /* Azul institucional degradado */
+    background: linear-gradient(90deg,
+            #06141f 0%,
+            #0d2b3d 40%,
+            #124c6a 70%,
+            #0b2536 100%);
+}
+
+/* Línea celeste superior */
+section.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+
+    background: linear-gradient(90deg,
+            #00b0ff,
+            #2ad1ff,
+            #00b0ff);
+}
+
+/* =====================================================
+   NAVBAR INSTITUCIONAL 
+===================================================== */
+.navbar-institucional {
+    position: relative;
+    background: linear-gradient(90deg,
+            #06141f 0%,
+            #0d2b3d 40%,
+            #124c6a 70%,
+            #0b2536 100%);
+    border: 0;
+    height: 22px;
+}
+
+/* Línea celeste inferior */
+.navbar-institucional::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    /* abajo del navbar */
+    left: 0;
+    width: 100%;
+    height: 4px;
+
+    background: linear-gradient(90deg,
+            #00b0ff,
+            #2ad1ff,
+            #00b0ff);
+}
+
+
+/* =====================================================
+  MODAL DEL MAIL
+===================================================== */
+.hlc-mail-modal .modal-content {
+    border: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .25);
+}
+
+.hlc-mail-modal .hlc-mail-head {
+    position: relative;
+    padding: 18px 18px 14px;
+    background: linear-gradient(90deg, #06141f 0%, #0d2b3d 40%, #124c6a 70%, #0b2536 100%);
+    color: #fff;
+}
+
+.hlc-mail-modal .hlc-mail-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .18);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hlc-mail-modal .hlc-mail-card {
+    border: 1px solid rgba(0, 0, 0, .06);
+    border-radius: 16px;
+    padding: 14px;
+    background: #fff;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.hlc-mail-modal .hlc-mail-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .10);
+}
+
+.hlc-mail-modal .hlc-mail-ic {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(18px 18px at 30% 25%, rgba(255, 255, 255, .35), transparent 60%),
+        linear-gradient(180deg, rgba(0, 176, 255, .55), rgba(0, 176, 255, .18));
+    border: 1px solid rgba(0, 176, 255, .25);
+    color: #0b4e6e;
+}
+
+.hlc-mail-modal .form-control {
+    border-radius: 12px;
+    height: 42px;
+}
+
+.hlc-mail-modal .btn-save-mail {
+    border-radius: 12px;
+    font-weight: 800;
+    transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+}
+
+.hlc-mail-modal .btn-save-mail:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 18px rgba(0, 176, 255, .25);
+}
+
+.hlc-mail-modal .btn-save-mail:disabled {
+    opacity: .75;
+    cursor: not-allowed;
+}

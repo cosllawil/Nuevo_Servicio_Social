@@ -1,0 +1,6 @@
+Options -Indexes
+RewriteEngine On
+
+# Enviar internamente a /public (SIN cambiar la URL del navegador)
+RewriteRule ^$ public/ [L]
+RewriteRule (.*) public/$1 [L]
