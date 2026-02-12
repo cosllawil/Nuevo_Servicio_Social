@@ -1,30 +1,68 @@
 # Nuevo Servicio Social
-Proyecto MVC en PHP basado en arquitectura limpia,
+
+Sistema institucional desarrollado bajo arquitectura MVC en PHP, enfocado en seguridad y buenas prácticas.
+
 - PHP 8.0+
 - Apache 
 - SQL Server 
+- AJAX 
+- Bootstrap
+
+---
 
 ## Rutas
-- Inicio: `http://localhost/Nuevo_Servicio_Social/`
-- Home (post-login): `http://localhost/Nuevo_Servicio_Social/home`
+
+- Inicio: http://localhost/Nuevo_Servicio_Social/
+- Home (post-login): http://localhost/Nuevo_Servicio_Social/home
+
+---
 
 ## Login MVC seguro (AJAX)
-El login se carga desde `app/views/auth/login.php (via /login-fragment)`, pero la validación ya es MVC:
-`POST /auth/validar` (controlador `AuthController@validar`).
-Responde `200` (ok) o `400` (incorrecto) para mantener tus Toast/alerts.
 
-## Roles (Administrador/Usuario)
-Tu tabla actual no incluye rol. Ejecuta la migración:
-`database/001_add_rol_and_secure_password.sql`
-Esto agrega `usr_Rol` con valor por defecto `'Usuario'`.
+El formulario de login se carga desde:
 
-## Contraseña más segura
-El login MVC soporta:
-- clave en texto plano (compatibilidad)
-- clave en hash (`password_hash`) (recomendado)
+app/views/auth/login.php (via /login-fragment)
 
-Para pasar a hash:
-1) Genera hash:
-   `php tools/generate_hash.php "TuClaveSuperSegura"`
-2) Actualiza en SQL Server:
-   `UPDATE Usuario SET usr_Clave='<PEGAR_HASH>' WHERE usr_Login='admin';`
+La validación se realiza mediante:
+
+POST /auth/validar  
+Controlador: AuthController@validar  
+
+Respuestas:
+
+- 200 → Autenticación correcta  
+- 400 → Credenciales incorrectas  
+
+---
+
+## Seguridad de autenticación
+
+El sistema implementa:
+
+- password_hash()
+- password_verify()
+- Migración automática de contraseñas anteriores al primer inicio de sesión
+- session_regenerate_id(true)
+- Validación AJAX con códigos HTTP estándar
+
+---
+
+## Roles (Administrador / Usuario)
+
+Ejecuta la migración:
+
+database/001_add_rol_and_secure_password.sql
+
+Esto agrega:
+
+- Campo usr_Rol
+- Valor por defecto 'Usuario'
+
+---
+
+## Características principales
+
+- Arquitectura MVC limpia
+- Autenticación segura
+- Control de roles
+- Sistema preparado para entorno institucional
