@@ -8,8 +8,8 @@ Proyecto MVC en PHP basado en arquitectura limpia,
 - Inicio: `http://localhost/Nuevo_Servicio_Social/`
 - Home (post-login): `http://localhost/Nuevo_Servicio_Social/home`
 
-## Login MVC real (AJAX)
-El login legacy se carga desde `app/views/auth/login.php (via /login-fragment)`, pero la validación ya es MVC:
+## Login MVC seguro (AJAX)
+El login se carga desde `app/views/auth/login.php (via /login-fragment)`, pero la validación ya es MVC:
 `POST /auth/validar` (controlador `AuthController@validar`).
 Responde `200` (ok) o `400` (incorrecto) para mantener tus Toast/alerts.
 
@@ -20,7 +20,7 @@ Esto agrega `usr_Rol` con valor por defecto `'Usuario'`.
 
 ## Contraseña más segura
 El login MVC soporta:
-- clave en texto plano (legacy)
+- clave en texto plano (compatibilidad)
 - clave en hash (`password_hash`) (recomendado)
 
 Para pasar a hash:
