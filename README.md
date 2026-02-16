@@ -66,3 +66,4 @@ Esto agrega:
 - Autenticación segura
 - Control de roles
 - Sistema preparado para entorno institucional
+# Nuevo_Servicio_Social
